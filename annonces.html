@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>📢 Annonces - Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #0f172a;
+            color: white;
+            display: flex;
+            height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            background: #020617;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #38bdf8;
+        }
+
+        .sidebar a {
+            text-decoration: none;
+            color: white;
+            padding: 12px;
+            border-radius: 8px;
+            background: #1e293b;
+            transition: 0.2s;
+        }
+
+        .sidebar a:hover {
+            background: #38bdf8;
+            color: black;
+        }
+
+        /* Main */
+        .main {
+            flex: 1;
+            padding: 40px;
+        }
+
+        .card {
+            background: #1e293b;
+            padding: 25px;
+            border-radius: 15px;
+            max-width: 700px;
+        }
+
+        h1 {
+            color: #38bdf8;
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input, textarea, select, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 6px;
+            border: none;
+            outline: none;
+        }
+
+        input, textarea, select {
+            background: #020617;
+            color: white;
+        }
+
+        button {
+            background: #38bdf8;
+            color: black;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        button:hover {
+            background: #7dd3fc;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>🚀 Mon Dashboard</h2>
+
+        <a href="index.html">🏠 Accueil</a>
+        <a href="ticket.html">🎫 Tickets</a>
+        <a href="moderation automatique.html">🤖 Modération automatique</a>
+        <a href="annonces.html">📢 Annonces</a>
+        <a href="auto reaction.html">👍 Auto Réaction</a>
+        <a href="commandes perso.html">⚙️ Commandes personnalisées</a>
+        <a href="premium.html">💎 Premium</a>
+    </div>
+
+    <!-- Main -->
+    <div class="main">
+        <div class="card">
+            <h1>📢 Envoyer une annonce</h1>
+            <p>Écris ton message et choisis le salon où le poster.</p>
+
+            <form id="annonceForm">
+                <label>Message de l'annonce</label>
+                <textarea id="message" rows="5" placeholder="Écris ton message..." required></textarea>
+
+                <label>Sélectionne le salon</label>
+                <select id="channel" required>
+                    <option value="">-- Choisis un salon --</option>
+                    <option value="123456789012345678">#général</option>
+                    <option value="234567890123456789">#annonces</option>
+                    <option value="345678901234567890">#staff</option>
+                    <!-- Ajoute ici les salons de ton serveur -->
+                </select>
+
+                <button type="submit">📨 Envoyer</button>
+            </form>
+
+            <p id="status" style="margin-top:15px;"></p>
+        </div>
+    </div>
+
+    <script>
+        // Ce script ne fonctionne que si tu ajoutes un backend
+        const form = document.getElementById('annonceForm');
+        const status = document.getElementById('status');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const message = document.getElementById('message').value;
+            const channel = document.getElementById('channel').value;
+
+            if(!message || !channel){
+                status.textContent = "❌ Merci de remplir tous les champs.";
+                return;
+            }
+
+            // Ici tu peux appeler ton backend ou webhook pour envoyer le message
+            // Exemple fetch('/send', {method:'POST', body: JSON.stringify({message, channel})})
+
+            status.textContent = "✅ Message envoyé (simulation).";
+            form.reset();
+        });
+    </script>
+
+</body>
+</html>

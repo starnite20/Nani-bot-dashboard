@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>⚙️ Commandes personnalisées</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #0f172a;
+            color: white;
+            display: flex;
+            height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            background: #020617;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #38bdf8;
+        }
+
+        .sidebar a {
+            text-decoration: none;
+            color: white;
+            padding: 12px;
+            border-radius: 8px;
+            background: #1e293b;
+            transition: 0.2s;
+        }
+
+        .sidebar a:hover {
+            background: #38bdf8;
+            color: black;
+        }
+
+        /* Main */
+        .main {
+            flex: 1;
+            padding: 40px;
+        }
+
+        .card {
+            background: #1e293b;
+            padding: 25px;
+            border-radius: 15px;
+            max-width: 700px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #38bdf8;
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input, select, textarea, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 6px;
+            border: none;
+            outline: none;
+        }
+
+        input, select, textarea {
+            background: #020617;
+            color: white;
+        }
+
+        button {
+            background: #38bdf8;
+            color: black;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        button:hover {
+            background: #7dd3fc;
+        }
+
+        ul {
+            margin-top: 10px;
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>🚀 Mon Dashboard</h2>
+
+        <a href="index.html">🏠 Accueil</a>
+        <a href="ticket.html">🎫 Tickets</a>
+        <a href="moderation automatique.html">🤖 Modération automatique</a>
+        <a href="annonces.html">📢 Annonces</a>
+        <a href="auto reaction.html">👍 Auto Réaction</a>
+        <a href="commandes perso.html">⚙️ Commandes personnalisées</a>
+        <a href="premium.html">💎 Premium</a>
+    </div>
+
+    <!-- Main -->
+    <div class="main">
+        <div class="card">
+            <h1>⚙️ Commandes personnalisées</h1>
+            <p>Crée une commande personnalisée et choisis ce qu'elle fait.</p>
+
+            <label>Nom de la commande</label>
+            <input type="text" id="nomCommande" placeholder="!bonjour">
+
+            <label>Type d'action</label>
+            <select id="typeAction">
+                <option value="">-- Choisir une action --</option>
+                <option value="message">Envoyer un message</option>
+                <option value="ticket">Ouvrir un ticket pour une personne</option>
+            </select>
+
+            <div id="actionDetails" style="margin-top:15px;">
+                <!-- Contenu selon l'action -->
+            </div>
+
+            <button id="ajouterCommande">➕ Créer la commande</button>
+
+            <h2 style="margin-top:20px; color:#38bdf8;">Commandes existantes</h2>
+            <ul id="listeCommandes">
+                <!-- Les commandes créées apparaîtront ici -->
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        const typeAction = document.getElementById('typeAction');
+        const actionDetails = document.getElementById('actionDetails');
+        const ajouterCommande = document.getElementById('ajouterCommande');
+        const listeCommandes = document.getElementById('listeCommandes');
+
+        const commandes = [];
+
+        typeAction.addEventListener('change', () => {
+            const valeur = typeAction.value;
+            actionDetails.innerHTML = '';
+
+            if(valeur === 'message'){
+                actionDetails.innerHTML = `
+                    <label>Message à envoyer</label>
+                    <textarea id="messageCommande" rows="3" placeholder="Écris le message..."></textarea>
+                `;
+            } else if(valeur === 'ticket'){
+                actionDetails.innerHTML = `
+                    <label>Nom de l'utilisateur pour le ticket</label>
+                    <input type="text" id="ticketUser" placeholder="@utilisateur">
+                `;
+            }
+        });
+
+        ajouterCommande.addEventListener('click', () => {
+            const nom = document.getElementById('nomCommande').value.trim();
+            const type = typeAction.value;
+
+            if(!nom || !type){
+                alert('❌ Remplis le nom et le type de commande.');
+                return;
+            }
+
+            let details = '';
+            if(type === 'message'){
+                details = document.getElementById('messageCommande').value.trim();
+                if(!details){
+                    alert('❌ Écris le message de la commande.');
+                    return;
+                }
+            } else if(type === 'ticket'){
+                details = document.getElementById('ticketUser').value.trim();
+                if(!details){
+                    alert('❌ Indique l’utilisateur pour le ticket.');
+                    return;
+                }
+            }
+
+            const cmd = { nom, type, details };
+            commandes.push(cmd);
+
+            const li = document.createElement('li');
+            li.textContent = `${cmd.nom} → ${cmd.type} : ${cmd.details}`;
+            listeCommandes.appendChild(li);
+
+            // reset
+            document.getElementById('nomCommande').value = '';
+            typeAction.value = '';
+            actionDetails.innerHTML = '';
+        });
+    </script>
+
+</body>
+</html>

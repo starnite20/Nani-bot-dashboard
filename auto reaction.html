@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>👍 Auto Réaction</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; font-family:Arial,sans-serif; }
+        body { background:#0f172a; color:white; display:flex; height:100vh; }
+
+        /* Sidebar */
+        .sidebar { width:250px; background:#020617; padding:20px; display:flex; flex-direction:column; gap:15px; }
+        .sidebar h2 { text-align:center; margin-bottom:20px; color:#38bdf8; }
+        .sidebar a { text-decoration:none; color:white; padding:12px; border-radius:8px; background:#1e293b; transition:0.2s; }
+        .sidebar a:hover { background:#38bdf8; color:black; }
+
+        /* Main */
+        .main { flex:1; padding:40px; }
+        .card { background:#1e293b; padding:25px; border-radius:15px; max-width:700px; margin-bottom:20px; }
+        h1 { color:#38bdf8; margin-bottom:15px; }
+        label { display:block; margin-top:15px; font-weight:bold; }
+        input, button { width:100%; padding:10px; margin-top:5px; border-radius:6px; border:none; outline:none; }
+        input { background:#020617; color:white; }
+        button { background:#38bdf8; color:black; font-weight:bold; cursor:pointer; margin-top:15px; }
+        button:hover { background:#7dd3fc; }
+        ul { margin-top:10px; padding-left:20px; }
+        li { margin-bottom:5px; }
+        .premium { color: #facc15; font-weight: bold; margin-top:10px; }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>🚀 Mon Dashboard</h2>
+
+        <a href="index.html">🏠 Accueil</a>
+        <a href="ticket.html">🎫 Tickets</a>
+        <a href="moderation automatique.html">🤖 Modération automatique</a>
+        <a href="annonces.html">📢 Annonces</a>
+        <a href="auto reaction.html">👍 Auto Réaction</a>
+        <a href="commandes perso.html">⚙️ Commandes personnalisées</a>
+        <a href="premium.html">💎 Premium</a>
+    </div>
+
+    <!-- Main -->
+    <div class="main">
+        <div class="card">
+            <h1>👍 Réactions automatiques</h1>
+            <p>Ajoute un mot + emoji. Max 5 pour utilisateurs normaux, 500 pour Premium.</p>
+
+            <label>Mot clé</label>
+            <input type="text" id="motAuto" placeholder="Ex: hello">
+
+            <label>Emoji</label>
+            <input type="text" id="emojiAuto" placeholder="Ex: 😄">
+
+            <label>Type d'utilisateur</label>
+            <select id="typeUser">
+                <option value="normal">Utilisateur normal</option>
+                <option value="premium">Premium</option>
+            </select>
+
+            <button id="ajouterReaction">➕ Ajouter la réaction</button>
+
+            <h2 style="margin-top:20px; color:#38bdf8;">Réactions automatiques existantes</h2>
+            <ul id="listeReactions"></ul>
+
+            <p id="premiumMsg" class="premium"></p>
+        </div>
+    </div>
+
+    <script>
+        const listeReactions = document.getElementById('listeReactions');
+        const premiumMsg = document.getElementById('premiumMsg');
+        const reactions = [];
+
+        document.getElementById('ajouterReaction').addEventListener('click', () => {
+            const mot = document.getElementById('motAuto').value.trim();
+            const emoji = document.getElementById('emojiAuto').value.trim();
+            const typeUser = document.getElementById('typeUser').value;
+
+            if(!mot || !emoji){
+                alert('❌ Remplis le mot et l’emoji.');
+                return;
+            }
+
+            const maxReactions = typeUser === 'premium' ? 500 : 5;
+
+            // compter le nombre de réactions pour ce type d'utilisateur
+            const nbReactionsUser = reactions.filter(r => r.typeUser === typeUser).length;
+
+            if(nbReactionsUser >= maxReactions){
+                premiumMsg.textContent = typeUser === 'premium' 
+                    ? "⚠️ Limite Premium atteinte ! (500 max)"
+                    : "⚠️ Limite normale atteinte ! Passe Premium pour ajouter plus de réactions.";
+                return;
+            }
+
+            const entry = { mot, emoji, typeUser };
+            reactions.push(entry);
+
+            const li = document.createElement('li');
+            li.textContent = `[${entry.typeUser}] ${entry.mot} → ${entry.emoji}`;
+            listeReactions.appendChild(li);
+
+            // reset
+            document.getElementById('motAuto').value = '';
+            document.getElementById('emojiAuto').value = '';
+            premiumMsg.textContent = '';
+        });
+    </script>
+
+</body>
+</html>

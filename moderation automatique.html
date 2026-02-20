@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>🤖 Modération automatique</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #0f172a;
+            color: white;
+            display: flex;
+            height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            background: #020617;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #38bdf8;
+        }
+
+        .sidebar a {
+            text-decoration: none;
+            color: white;
+            padding: 12px;
+            border-radius: 8px;
+            background: #1e293b;
+            transition: 0.2s;
+        }
+
+        .sidebar a:hover {
+            background: #38bdf8;
+            color: black;
+        }
+
+        /* Main */
+        .main {
+            flex: 1;
+            padding: 40px;
+        }
+
+        .card {
+            background: #1e293b;
+            padding: 25px;
+            border-radius: 15px;
+            max-width: 700px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #38bdf8;
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input, textarea, select, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 6px;
+            border: none;
+            outline: none;
+        }
+
+        input, textarea, select {
+            background: #020617;
+            color: white;
+        }
+
+        button {
+            background: #38bdf8;
+            color: black;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        button:hover {
+            background: #7dd3fc;
+        }
+
+        ul {
+            margin-top: 10px;
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>🚀 Mon Dashboard</h2>
+
+        <a href="index.html">🏠 Accueil</a>
+        <a href="ticket.html">🎫 Tickets</a>
+        <a href="moderation automatique.html">🤖 Modération automatique</a>
+        <a href="annonces.html">📢 Annonces</a>
+        <a href="auto reaction.html">👍 Auto Réaction</a>
+        <a href="commandes perso.html">⚙️ Commandes personnalisées</a>
+        <a href="premium.html">💎 Premium</a>
+    </div>
+
+    <!-- Main -->
+    <div class="main">
+
+        <!-- Mots interdits -->
+        <div class="card">
+            <h1>❌ Mots interdits</h1>
+            <p>Ajoute ou supprime des mots que le bot doit modérer automatiquement.</p>
+            <input type="text" id="motInterditInput" placeholder="Ajouter un mot interdit">
+            <button id="ajouterMot">➕ Ajouter</button>
+
+            <ul id="listeMots">
+                <!-- Les mots ajoutés apparaîtront ici -->
+            </ul>
+        </div>
+
+        <!-- Modération liens -->
+        <div class="card">
+            <h1>🔗 Modération des liens</h1>
+            <p>Activer ou désactiver la suppression automatique des liens dans le serveur.</p>
+            <select id="modLien">
+                <option value="activé">Activé</option>
+                <option value="désactivé">Désactivé</option>
+            </select>
+            <button id="sauvegarderLien">💾 Sauvegarder</button>
+        </div>
+
+        <!-- Blacklist -->
+        <div class="card">
+            <h1>🛑 Blacklist</h1>
+            <p>Ajouter ou supprimer des utilisateurs ou phrases à ignorer ou bannir automatiquement.</p>
+            <input type="text" id="blacklistInput" placeholder="Ajouter un utilisateur ou phrase">
+            <button id="ajouterBlacklist">➕ Ajouter</button>
+
+            <ul id="listeBlacklist">
+                <!-- Les entrées apparaîtront ici -->
+            </ul>
+        </div>
+
+    </div>
+
+    <script>
+        // Gestion mots interdits
+        const mots = [];
+        const motInput = document.getElementById('motInterditInput');
+        const listeMots = document.getElementById('listeMots');
+        const btnAjouterMot = document.getElementById('ajouterMot');
+
+        btnAjouterMot.addEventListener('click', () => {
+            const mot = motInput.value.trim();
+            if(mot && !mots.includes(mot)){
+                mots.push(mot);
+                const li = document.createElement('li');
+                li.textContent = mot;
+                listeMots.appendChild(li);
+                motInput.value = '';
+            }
+        });
+
+        // Gestion blacklist
+        const blacklist = [];
+        const blacklistInput = document.getElementById('blacklistInput');
+        const listeBlacklist = document.getElementById('listeBlacklist');
+        const btnAjouterBlacklist = document.getElementById('ajouterBlacklist');
+
+        btnAjouterBlacklist.addEventListener('click', () => {
+            const entry = blacklistInput.value.trim();
+            if(entry && !blacklist.includes(entry)){
+                blacklist.push(entry);
+                const li = document.createElement('li');
+                li.textContent = entry;
+                listeBlacklist.appendChild(li);
+                blacklistInput.value = '';
+            }
+        });
+
+        // Modération lien
+        const btnSauvegarderLien = document.getElementById('sauvegarderLien');
+        btnSauvegarderLien.addEventListener('click', () => {
+            const statut = document.getElementById('modLien').value;
+            alert("✅ Modération des liens : " + statut + " (simulation)");
+        });
+    </script>
+
+</body>
+</html>

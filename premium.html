@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>💎 Premium - Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family:Arial,sans-serif; }
+body { background:#0f172a; color:white; display:flex; height:100vh; }
+.sidebar { width:250px; background:#020617; padding:20px; display:flex; flex-direction:column; gap:15px; }
+.sidebar h2 { text-align:center; margin-bottom:20px; color:#38bdf8; }
+.sidebar a { text-decoration:none; color:white; padding:12px; border-radius:8px; background:#1e293b; transition:0.2s; }
+.sidebar a:hover { background:#38bdf8; color:black; }
+.main { flex:1; padding:40px; }
+.card { background:#1e293b; padding:25px; border-radius:15px; max-width:700px; margin-bottom:20px; }
+h1 { color:#38bdf8; margin-bottom:15px; }
+p { margin-top:10px; }
+.status { font-weight:bold; margin-top:10px; }
+ul { margin-top:10px; padding-left:20px; }
+li { margin-bottom:5px; }
+#paypal-button-container { margin-top:20px; }
+#confirmation { margin-top:15px; color:#22c55e; font-weight:bold; }
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+<h2>🚀 Mon Dashboard</h2>
+<a href="index.html">🏠 Accueil</a>
+<a href="ticket.html">🎫 Tickets</a>
+<a href="moderation automatique.html">🤖 Modération automatique</a>
+<a href="annonces.html">📢 Annonces</a>
+<a href="auto reaction.html">👍 Auto Réaction</a>
+<a href="commandes perso.html">⚙️ Commandes personnalisées</a>
+<a href="premium.html">💎 Premium</a>
+</div>
+
+<div class="main">
+<div class="card">
+<h1>💎 Abonnement Premium</h1>
+
+<p>Avantages Premium :</p>
+<ul>
+<li>🔹 Jusqu'à 500 réactions automatiques</li>
+<li>🔹 Plus de commandes personnalisées</li>
+<li>🔹 Accès exclusif aux nouvelles fonctionnalités</li>
+</ul>
+
+<p class="status">Statut : <span id="premiumStatus">Utilisateur normal ❌</span></p>
+<p id="premiumDates"></p>
+<div id="paypal-button-container"></div>
+<p id="confirmation"></p>
+</div>
+</div>
+
+<script>
+// ---- UTILISATEUR SIMULÉ ----
+const USER_ID = "1234567890"; // Remplace par l'ID Discord réel de l'utilisateur connecté
+const premiumStatus = document.getElementById("premiumStatus");
+const premiumDates = document.getElementById("premiumDates");
+const confirmation = document.getElementById("confirmation");
+
+// Charger SDK PayPal
+const PAYPAL_CLIENT_ID = "AeeKYKmjBhVuhivRe0eYDiBRFQB0-cjGuAk3oGJzvZ3GaWDzRrqwHu3gzdwTmV5M3GeCzUyOoe0OEv-W";
+
+const script = document.createElement("script");
+script.src = `https://www.paypal.com/sdk/js?client-id=${PAYPAL_CLIENT_ID}&currency=EUR`;
+document.head.appendChild(script);
+
+script.onload = () => {
+    paypal.Buttons({
+        style: { color: 'gold', shape: 'rect', label: 'pay' },
+        createOrder: (data, actions) => {
+            return actions.order.create({
+                purchase_units: [{
+                    amount: { value: '5.00' },
+                    description: "Abonnement Premium Nani Bot - 5€/mois"
+                }]
+            });
+        },
+        onApprove: (data, actions) => {
+            return actions.order.capture().then(details => {
+                confirmation.textContent = `🎉 Merci ${details.payer.name.given_name}! Votre Premium est activé.`;
+                // Appel à l'API pour activer le Premium côté bot
+                fetch(`/api/premium/${USER_ID}/activate`, { method: "POST" })
+                    .then(res => res.json())
+                    .then(data => {
+                        console.log("Premium activé via PayPal :", data);
+                        updatePremiumStatus();
+                    })
+                    .catch(err => console.error(err));
+            });
+        },
+        onError: (err) => {
+            console.error(err);
+            confirmation.textContent = "❌ Une erreur est survenue lors du paiement.";
+        }
+    }).render('#paypal-button-container');
+};
+
+// --- Fonction pour mettre à jour l'UI ---
+async function updatePremiumStatus() {
+    try {
+        const res = await fetch(`/api/premium/${USER_ID}`);
+        const data = await res.json();
+        if(data.isPremium){
+            premiumStatus.textContent = "Premium ✅";
+            const debut = new Date(data.debut);
+            const fin = new Date(data.fin);
+            const daysLeft = Math.ceil((fin - new Date()) / (1000*60*60*24));
+            premiumDates.textContent = `Début : ${debut.toLocaleDateString()} - Fin : ${fin.toLocaleDateString()} (reste ${daysLeft} jours)`;
+        } else {
+            premiumStatus.textContent = "Utilisateur normal ❌";
+            premiumDates.textContent = "";
+        }
+    } catch(err){
+        console.error("Erreur API premium :", err);
+    }
+}
+
+// Charger le statut Premium au démarrage
+updatePremiumStatus();
+</script>
+
+</body>
+</html>
